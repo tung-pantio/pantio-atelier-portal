@@ -55,7 +55,7 @@
     height: 100%;
     object-fit: cover;
     object-position: 6% 0; /* phones: her face sits right of the wordmark, not under it */
-    animation: drift 16s ease-in-out infinite alternate;
+    animation: sway 5s ease-in-out infinite alternate;
   }
   .bg::after {
     content: "";
@@ -63,10 +63,12 @@
     inset: 0;
     background: linear-gradient(to bottom, rgba(20, 14, 10, .58), rgba(20, 14, 10, .5) 45%, rgba(20, 14, 10, .76));
   }
-  /* zoom kept small: the source is 1024x1200 and blurs when enlarged further */
-  @keyframes drift {
-    from { transform: scale(1.02) translate(0, 0); }
-    to   { transform: scale(1.1) translate(-1.5%, -2%); }
+  /* visible sway: side-to-side drift with a slight tilt and breathing zoom.
+     scale >= 1.1 keeps the edges covered at +-2.5% pan and +-1deg tilt */
+  @keyframes sway {
+    0%   { transform: scale(1.1) translate(-2.5%, 0) rotate(-1deg); }
+    50%  { transform: scale(1.14) translate(0, -1.5%) rotate(0deg); }
+    100% { transform: scale(1.1) translate(2.5%, 0) rotate(1deg); }
   }
 
   .share {
