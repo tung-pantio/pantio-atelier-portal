@@ -74,7 +74,7 @@
   .share {
     position: fixed;
     top: calc(12px + env(safe-area-inset-top));
-    right: 12px;
+    right: calc(12px + env(safe-area-inset-right));
     z-index: 2;
     display: grid;
     place-items: center;
@@ -229,6 +229,8 @@
     pointer-events: none;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  /* last-resort share fallback: the link itself, selectable, when copy and prompt are both blocked */
+  .toast.manual { pointer-events: auto; user-select: all; -webkit-user-select: all; width: max-content; max-width: calc(100vw - 32px); overflow-wrap: anywhere; text-align: center; }
 
   /* ---------- entrance ---------- */
   .rise { animation: rise .6s var(--ease) both; animation-delay: calc(var(--i, 0) * 50ms + 60ms); }
@@ -240,7 +242,7 @@
   @media (min-width: 900px) {
     .bg img { object-position: 50% 0; }
     .page { padding-block: 40px; }
-    .share { top: 24px; right: 24px; }
+    .share { top: 24px; right: calc(24px + env(safe-area-inset-right)); }
   }
 </style>
 </head>
@@ -338,7 +340,13 @@
       try { copied = document.execCommand('copy'); } catch (e2) { /* fall through to manual copy */ }
       field.remove();
     }
-    if (!copied) { window.prompt('Sao chép liên kết:', url); return; }
+    if (!copied) {
+      // in-app browsers may block clipboard and silently suppress prompt(): show the link to copy by hand
+      toast.textContent = url;
+      toast.classList.add('show', 'manual');
+      setTimeout(() => toast.classList.remove('show', 'manual'), 8000);
+      return;
+    }
     toast.textContent = 'Đã sao chép liên kết';
     toast.classList.add('show');
     setTimeout(() => toast.classList.remove('show'), 2200);
