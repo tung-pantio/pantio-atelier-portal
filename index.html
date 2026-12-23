@@ -276,7 +276,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(18, 12, 8, .62), rgba(18, 12, 8, 0) 30%);
+    background: linear-gradient(to top, rgba(26, 30, 36, .62), rgba(26, 30, 36, 0) 30%); /* same cool grey as the middle */
   }
   .side-label {
     position: absolute;
@@ -313,13 +313,13 @@
 
   @media (min-width: 1100px) {
     .sides { display: block; }
-    /* darken only the strip behind the links so the looks stay bright */
+    /* shade the strip behind the links in the wall's own cool grey (not brown), so the middle reads as
+       the same studio as the side photos: deeper at the top where the logo and bio sit (ivory >= 4.5:1),
+       lightest at the bottom where it meets the side floors; the mask fades it out sideways */
     .bg::after {
-      background: linear-gradient(to right,
-        rgba(20, 14, 10, 0) calc(50% - 440px),
-        rgba(20, 14, 10, .55) calc(50% - 250px),
-        rgba(20, 14, 10, .55) calc(50% + 250px),
-        rgba(20, 14, 10, 0) calc(50% + 440px));
+      background: linear-gradient(to bottom, rgba(26, 30, 36, .58), rgba(26, 30, 36, .38) 35%, rgba(26, 30, 36, .26));
+      -webkit-mask-image: linear-gradient(to right, transparent calc(50% - 520px), #000 calc(50% - 250px), #000 calc(50% + 250px), transparent calc(50% + 520px));
+      mask-image: linear-gradient(to right, transparent calc(50% - 520px), #000 calc(50% - 250px), #000 calc(50% + 250px), transparent calc(50% + 520px));
     }
   }
 
